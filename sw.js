@@ -2,7 +2,7 @@
    页面：先联网取最新（改版能自动生效），断网时用上次缓存，照样能进。
    静态资源：缓存优先。
    改了文件后把 CACHE 版本号 +1，旧缓存会在下次打开时清掉。 */
-var CACHE = "wood-factory-v18";
+var CACHE = "wood-factory-v19";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 
 self.addEventListener("install", function(e){
