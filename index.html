@@ -2783,6 +2783,11 @@ function countRecords(){
     .reduce(function(a,k){ return a+((DB&&Array.isArray(DB[k]))?DB[k].length:0); },0); }catch(e){ return 0; }
 }
 function licenseStatus(){
+  /* 维护端(?svc=1)永不受授权码/到期限制：
+     否则自己的授权码一到期，连「授权码生成器」和「客户管理」都进不去，形成死锁。 */
+  if(MAINT){
+    return {ok:true, mode:"MAINT", plan:"OWNER", exp:"PERM", daysLeft:null, label:"管理员 · Owner"};
+  }
   var code="";
   try{ code=String(localStorage.getItem(LICENSE_KEY)||""); }catch(e){}
   var lic=parseLicense(code);
@@ -2900,6 +2905,7 @@ function showLicenseMask(st){
   m.style.display="flex";
 }
 function enforceLicense(silent){
+  if(MAINT) return true;                 // 维护端直接放行，不做任何授权拦截
   var st=licenseStatus();
   applyLicenseUI(st);
   if(st.ok) return true;
